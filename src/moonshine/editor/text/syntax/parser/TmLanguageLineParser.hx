@@ -70,6 +70,8 @@ class TmLanguageLineParser implements ILineParser {
 	public static final TM_MARKUP__DELETED:Int = 0x7A;
 
 	public static final TM_META:Int = 0x8;
+	public static final TM_META__TAG:Int = 0x81;
+	public static final TM_META__PROPERTY_NAME:Int = 0x82;
 
 	public static final TM_PUNCTUATION:Int = 0x9;
 	public static final TM_PUNCTUATION__DEFINITION:Int = 0x91;
@@ -288,7 +290,14 @@ class TmLanguageLineParser implements ILineParser {
 					case "other": TM_MARKUP__OTHER;
 					default: TM_MARKUP;
 				}
-			case "meta": TM_META;
+			case "meta":
+				if (scopeParts.length == 1) {
+					TM_META;
+				} else switch (scopeParts[1]) {
+					case "tag": TM_META__TAG;
+					case "property-name": TM_META__PROPERTY_NAME;
+					default: TM_META;
+				}
 			case "punctuation":
 				if (scopeParts.length == 1) {
 					TM_PUNCTUATION;

@@ -126,6 +126,8 @@ class TmLanguageSyntaxFormatBuilder {
 		formats.set(TmLanguageLineParser.TM_MARKUP__OTHER, getTextFormat(_colorSettings.foregroundColor));
 
 		formats.set(TmLanguageLineParser.TM_META, getTextFormat(_colorSettings.foregroundColor));
+		formats.set(TmLanguageLineParser.TM_META__TAG, getTextFormat(_colorSettings.tagNameColor));
+		formats.set(TmLanguageLineParser.TM_META__PROPERTY_NAME, getTextFormat(_colorSettings.fieldNameColor));
 
 		formats.set(TmLanguageLineParser.TM_PUNCTUATION, getTextFormat(_colorSettings.foregroundColor));
 		formats.set(TmLanguageLineParser.TM_PUNCTUATION__DEFINITION, getTextFormat(_colorSettings.foregroundColor));
@@ -159,7 +161,7 @@ class TmLanguageSyntaxFormatBuilder {
 
 		formats.set(TmLanguageLineParser.TM_SUPPORT, getTextFormat(_colorSettings.foregroundColor));
 		formats.set(TmLanguageLineParser.TM_SUPPORT__CLASS, getTextFormat(_colorSettings.typeKeywordColor));
-		formats.set(TmLanguageLineParser.TM_SUPPORT__CONSTANT, getTextFormat(_colorSettings.foregroundColor));
+		formats.set(TmLanguageLineParser.TM_SUPPORT__CONSTANT, getTextFormat(_colorSettings.valueColor));
 		formats.set(TmLanguageLineParser.TM_SUPPORT__FUNCTION, getTextFormat(_colorSettings.methodNameColor));
 		formats.set(TmLanguageLineParser.TM_SUPPORT__TYPE, getTextFormat(_colorSettings.typeKeywordColor));
 		formats.set(TmLanguageLineParser.TM_SUPPORT__VARIABLE, getTextFormat(_colorSettings.fieldNameColor));
