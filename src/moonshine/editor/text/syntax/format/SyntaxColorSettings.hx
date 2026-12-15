@@ -45,7 +45,7 @@ class SyntaxColorSettings {
 		settings.fieldNameColor = 0xf8f8f2;
 		settings.methodNameColor = 0xA6E22E;
 		settings.parameterNameColor = 0xFD971F;
-		settings.typeNameColor = 0x66D9EF;
+		settings.typeNameColor = 0xA6E22E;
 		settings.languageConstantNameColor = 0x267f99;
 
 		settings.tagNameColor = 0xF92672;
