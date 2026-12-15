@@ -337,7 +337,8 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 			var captures:Map<String, TmLanguagePatternCapture> = [];
 			for (key => value in rawCaptures) {
 				if (Std.parseInt(key) == null) {
-					throw "Non-integer capture keys not supported: " + key;
+					// non-integer capture keys not supported
+					continue;
 				}
 				if (!(value is IMap)) {
 					throw "Invalid capture: " + Std.string(value);
@@ -367,7 +368,8 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 			var beginCaptures:Map<String, TmLanguagePatternCapture> = [];
 			for (key => value in rawBeginCaptures) {
 				if (Std.parseInt(key) == null) {
-					throw "Non-integer capture keys not supported: " + key;
+					// non-integer capture keys not supported
+					continue;
 				}
 				if (!(value is IMap)) {
 					throw "Invalid capture: " + Std.string(value);
@@ -397,7 +399,8 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 			var endCaptures:Map<String, TmLanguagePatternCapture> = [];
 			for (key => value in rawEndCaptures) {
 				if (Std.parseInt(key) == null) {
-					throw "Non-integer capture keys not supported: " + key;
+					// non-integer capture keys not supported
+					continue;
 				}
 				if (!(value is IMap)) {
 					throw "Invalid capture: " + Std.string(value);

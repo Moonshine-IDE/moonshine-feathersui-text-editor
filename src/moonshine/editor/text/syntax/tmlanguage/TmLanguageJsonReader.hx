@@ -318,7 +318,8 @@ class TmLanguageJsonReader implements ITmLanguageReader {
 			var captures:Map<String, TmLanguagePatternCapture> = [];
 			for (key in Reflect.fields(rawCaptures)) {
 				if (Std.parseInt(key) == null) {
-					throw "Non-integer capture keys not supported: " + key;
+					// non-integer capture keys not supported
+					continue;
 				}
 				var value = Reflect.field(rawCaptures, key);
 				var name:String = null;
@@ -342,7 +343,8 @@ class TmLanguageJsonReader implements ITmLanguageReader {
 			var beginCaptures:Map<String, TmLanguagePatternCapture> = [];
 			for (key in Reflect.fields(rawBeginCaptures)) {
 				if (Std.parseInt(key) == null) {
-					throw "Non-integer capture keys not supported: " + key;
+					// non-integer capture keys not supported
+					continue;
 				}
 				var value = Reflect.field(rawBeginCaptures, key);
 				var name:String = null;
@@ -366,7 +368,8 @@ class TmLanguageJsonReader implements ITmLanguageReader {
 			var endCaptures:Map<String, TmLanguagePatternCapture> = [];
 			for (key in Reflect.fields(rawEndCaptures)) {
 				if (Std.parseInt(key) == null) {
-					throw "Non-integer capture keys not supported: " + key;
+					// non-integer capture keys not supported
+					continue;
 				}
 				var value = Reflect.field(rawEndCaptures, key);
 				var name:String = null;
