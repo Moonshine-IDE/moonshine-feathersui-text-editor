@@ -24,6 +24,9 @@ class TestMain extends Sprite {
 		runner.addCase(new tests.LspTextEditorHoverTestCase());
 		runner.addCase(new tests.LspTextEditorCodeActionTestCase());
 		runner.addCase(new tests.LspTextEditorDiagnosticsTestCase());
+		runner.addCase(new tests.tmlanguage.TmLanguageJsonReaderTest());
+		runner.addCase(new tests.tmlanguage.TmLanguageTokenizerTest());
+		runner.addCase(new tests.tmlanguage.TmLanguageXmlReaderTest());
 
 		// a report prints the final results after all tests have run
 		Report.create(runner);
