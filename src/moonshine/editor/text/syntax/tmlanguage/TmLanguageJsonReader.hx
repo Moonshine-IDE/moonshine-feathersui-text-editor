@@ -48,7 +48,7 @@ class TmLanguageJsonReader implements ITmLanguageReader {
 				throw "Invalid fileTypes";
 			}
 			result.fileTypes = fileTypes.map(item -> {
-				if (item is String) {
+				if ((item is String)) {
 					return item;
 				}
 				throw "Invalid fileType: " + Std.string(item);
@@ -276,7 +276,7 @@ class TmLanguageJsonReader implements ITmLanguageReader {
 		}
 		if (Reflect.hasField(obj, "match")) {
 			var match = Reflect.field(obj, "match");
-			if (match is String) {
+			if ((match is String)) {
 				var matchString:String = cast match;
 				if (matchString.length > 0) {
 					result.match = parseRegularExpression(matchString);
@@ -289,7 +289,7 @@ class TmLanguageJsonReader implements ITmLanguageReader {
 		}
 		if (Reflect.hasField(obj, "begin")) {
 			var begin = Reflect.field(obj, "begin");
-			if (begin is String) {
+			if ((begin is String)) {
 				var beginString:String = cast begin;
 				if (beginString.length > 0) {
 					result.begin = parseRegularExpression(beginString);
@@ -302,7 +302,7 @@ class TmLanguageJsonReader implements ITmLanguageReader {
 		}
 		if (Reflect.hasField(obj, "end")) {
 			var end = Reflect.field(obj, "end");
-			if (end is String) {
+			if ((end is String)) {
 				var endString:String = cast end;
 				if (endString.length > 0) {
 					result.end = parseRegularExpression(endString);

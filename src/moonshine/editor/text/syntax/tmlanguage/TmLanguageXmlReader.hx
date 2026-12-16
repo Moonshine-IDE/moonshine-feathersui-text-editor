@@ -59,7 +59,7 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 				throw "Invalid fileTypes";
 			}
 			result.fileTypes = fileTypes.map(item -> {
-				if (item is String) {
+				if ((item is String)) {
 					return item;
 				}
 				throw "Invalid fileType: " + Std.string(item);
@@ -292,7 +292,7 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 		}
 		if (dict.exists("match")) {
 			var match = dict.get("match");
-			if (match is String) {
+			if ((match is String)) {
 				var matchString:String = cast match;
 				if (matchString.length > 0) {
 					result.match = parseRegularExpression(matchString);
@@ -305,7 +305,7 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 		}
 		if (dict.exists("begin")) {
 			var begin = dict.get("begin");
-			if (begin is String) {
+			if ((begin is String)) {
 				var beginString:String = cast begin;
 				if (beginString.length > 0) {
 					result.begin = parseRegularExpression(beginString);
@@ -318,7 +318,7 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 		}
 		if (dict.exists("end")) {
 			var end = dict.get("end");
-			if (end is String) {
+			if ((end is String)) {
 				var endString:String = cast end;
 				if (endString.length > 0) {
 					result.end = parseRegularExpression(endString);
