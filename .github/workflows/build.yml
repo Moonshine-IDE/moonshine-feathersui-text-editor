@@ -164,7 +164,7 @@ jobs:
   test-neko:
     strategy:
       matrix:
-        haxe-version: [4.2.2]
+        haxe-version: [4.2.5, 4.3.7]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -188,7 +188,7 @@ jobs:
   test-air:
     strategy:
       matrix:
-        haxe-version: [4.2.2]
+        haxe-version: [4.2.5, 4.3.7]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
