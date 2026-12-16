@@ -25,8 +25,8 @@ jobs:
           haxe-version: 4.2.5
       - name: Set up Haxelib dependencies
         run: |
-          haxelib install lime 7.8.0 --quiet
-          haxelib install openfl 8.9.7 --quiet
+          haxelib install lime 8.3.2 --quiet
+          haxelib install openfl 9.5.2 --quiet
           haxelib install actuate --quiet
           haxelib install markdown-openfl-textfield --quiet
           haxelib install feathersui --quiet
@@ -57,8 +57,8 @@ jobs:
           haxe-version: 4.2.5
       - name: Set up Haxelib dependencies
         run: |
-          haxelib install lime 7.8.0 --quiet
-          haxelib install openfl 8.9.7 --quiet
+          haxelib install lime 8.3.2 --quiet
+          haxelib install openfl 9.5.2 --quiet
           haxelib install actuate --quiet
           haxelib install markdown-openfl-textfield --quiet
           haxelib install feathersui --quiet
@@ -88,8 +88,8 @@ jobs:
           haxe-version: 4.2.5
       - name: Set up Haxelib dependencies
         run: |
-          haxelib install lime 7.8.0 --quiet
-          haxelib install openfl 8.9.7 --quiet
+          haxelib install lime 8.3.2 --quiet
+          haxelib install openfl 9.5.2 --quiet
           haxelib install actuate --quiet
           haxelib install markdown-openfl-textfield --quiet
           haxelib install feathersui --quiet
@@ -147,8 +147,8 @@ jobs:
       - name: Set up Haxelib dependencies
         run: |
           haxelib install utest --quiet
-          haxelib install lime 7.8.0 --quiet
-          haxelib install openfl 8.9.7 --quiet
+          haxelib install lime 8.3.2 --quiet
+          haxelib install openfl 9.5.2 --quiet
           haxelib install actuate --quiet
           haxelib install markdown-openfl-textfield --quiet
           haxelib install feathersui --quiet
@@ -168,8 +168,8 @@ jobs:
       - name: Set up Haxelib dependencies
         run: |
           haxelib install utest --quiet
-          haxelib install lime 7.9.0 --quiet
-          haxelib install openfl 9.1.0 --quiet
+          haxelib install lime 8.3.2 --quiet
+          haxelib install openfl 9.5.2 --quiet
           haxelib install actuate --quiet
           haxelib install markdown-openfl-textfield --quiet
           haxelib install feathersui --quiet
@@ -193,8 +193,8 @@ jobs:
       - name: Set up Haxelib dependencies
         run: |
           haxelib install utest --quiet
-          haxelib install lime 7.9.0 --quiet
-          haxelib install openfl 9.1.0 --quiet
+          haxelib install lime 8.3.2 --quiet
+          haxelib install openfl 9.5.2 --quiet
           haxelib install actuate --quiet
           haxelib install markdown-openfl-textfield --quiet
           haxelib install feathersui --quiet
