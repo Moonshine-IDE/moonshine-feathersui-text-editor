@@ -5,8 +5,8 @@ jobs:
   haxelib:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/upload-artifact@v6
+      - uses: actions/checkout@v7
+      - uses: actions/upload-artifact@v7
         with:
           name: moonshine-feathersui-text-editor-haxelib
           path: |
@@ -19,8 +19,8 @@ jobs:
   api:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: krdlab/setup-haxe@v1
+      - uses: actions/checkout@v7
+      - uses: krdlab/setup-haxe@v2
         with:
           haxe-version: 4.1.5
       - name: Set up Haxelib dependencies
@@ -36,7 +36,7 @@ jobs:
       - name: Build API reference
         working-directory: docs
         run: haxe docs.hxml
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: moonshine-feathersui-text-editor-api-reference
           path: bin/api/
@@ -51,8 +51,8 @@ jobs:
   flash:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: krdlab/setup-haxe@v1
+      - uses: actions/checkout@v7
+      - uses: krdlab/setup-haxe@v2
         with:
           haxe-version: 4.1.5
       - name: Set up Haxelib dependencies
@@ -66,7 +66,7 @@ jobs:
           haxelib dev moonshine-feathersui-text-editor $GITHUB_WORKSPACE
       - name: Build Flash .swc library
         run: haxelib run openfl build flash -debug
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: moonshine-feathersui-text-editor-flash
           path: |
@@ -75,3 +75,141 @@ jobs:
             README.md
             LICENSE
           if-no-files-found: error
+  samples-air:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: joshtynjala/setup-adobe-air-action@v2
+        with:
+          air-version: "33.1"
+          accept-license: true
+      - uses: krdlab/setup-haxe@v2
+        with:
+          haxe-version: 4.1.5
+      - name: Set up Haxelib dependencies
+        run: |
+          haxelib install lime 7.8.0 --quiet
+          haxelib install openfl 8.9.7 --quiet
+          haxelib install actuate --quiet
+          haxelib install markdown-openfl-textfield --quiet
+          haxelib install feathersui --quiet
+          haxelib git moonshine-openfl-language-client https://github.com/Moonshine-IDE/moonshine-openfl-language-client.git --quiet
+          haxelib dev moonshine-feathersui-text-editor ${{ github.workspace }} 
+          haxelib run lime config AIR_SDK ${{ env.AIR_HOME }}
+      - name: Build samples/simple-text-editor
+        working-directory: samples/simple-text-editor
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/breakpoints
+        working-directory: samples/breakpoints
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/code-actions
+        working-directory: samples/code-actions
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/completion
+        working-directory: samples/completion
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/resolve-completion
+        working-directory: samples/resolve-completion
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/definition
+        working-directory: samples/definition
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/diagnostics
+        working-directory: samples/diagnostics
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/hover
+        working-directory: samples/hover
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/signature-help
+        working-directory: samples/signature-help
+        run: |
+          haxelib run openfl build air
+      - name: Build samples/syntax-color-schemes
+        working-directory: samples/syntax-color-schemes
+        run: |
+          haxelib run openfl build air
+
+  test-neko-legacy:
+    strategy:
+      matrix:
+        haxe-version: [4.1.5]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: krdlab/setup-haxe@v2
+        with:
+          haxe-version: ${{ matrix.haxe-version }}
+      - name: Set up Haxelib dependencies
+        run: |
+          haxelib install utest --quiet
+          haxelib install lime 7.8.0 --quiet
+          haxelib install openfl 8.9.7 --quiet
+          haxelib install actuate --quiet
+          haxelib install markdown-openfl-textfield --quiet
+          haxelib install feathersui --quiet
+          haxelib git moonshine-openfl-language-client https://github.com/Moonshine-IDE/moonshine-openfl-language-client.git --quiet
+          haxelib dev moonshine-feathersui-text-editor $GITHUB_WORKSPACE
+      - name: Run Tests
+        working-directory: test
+        run: haxelib run openfl test neko
+
+  test-neko:
+    strategy:
+      matrix:
+        haxe-version: [4.2.2]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: krdlab/setup-haxe@v2
+        with:
+          haxe-version: ${{ matrix.haxe-version }}
+      - name: Set up Haxelib dependencies
+        run: |
+          haxelib install utest --quiet
+          haxelib install lime 7.9.0 --quiet
+          haxelib install openfl 9.1.0 --quiet
+          haxelib install actuate --quiet
+          haxelib install markdown-openfl-textfield --quiet
+          haxelib install feathersui --quiet
+          haxelib git moonshine-openfl-language-client https://github.com/Moonshine-IDE/moonshine-openfl-language-client.git --quiet
+          haxelib dev moonshine-feathersui-text-editor $GITHUB_WORKSPACE
+      - name: Run Tests
+        working-directory: test
+        run: haxelib run openfl test neko
+
+  test-air:
+    strategy:
+      matrix:
+        haxe-version: [4.2.2]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: joshtynjala/setup-adobe-air-action@v2
+        with:
+          air-version: "33.1"
+          accept-license: true
+      - uses: krdlab/setup-haxe@v2
+        with:
+          haxe-version: ${{ matrix.haxe-version }}
+      - name: Set up Haxelib dependencies
+        run: |
+          haxelib install utest --quiet
+          haxelib install lime 7.9.0 --quiet
+          haxelib install openfl 9.1.0 --quiet
+          haxelib install actuate --quiet
+          haxelib install markdown-openfl-textfield --quiet
+          haxelib install feathersui --quiet
+          haxelib git moonshine-openfl-language-client https://github.com/Moonshine-IDE/moonshine-openfl-language-client.git --quiet
+          haxelib dev moonshine-feathersui-text-editor ${{ github.workspace }} 
+          haxelib run lime config AIR_SDK ${{ env.AIR_HOME }}
+      - name: Run Tests
+        working-directory: test
+        run: haxelib run openfl test air
