@@ -24,6 +24,7 @@ import haxe.Constraints.IMap;
 **/
 class TmLanguageXmlReader implements ITmLanguageReader {
 	private static final FLAGS_PATTERN = ~/\(\?([a-zA-Z]+)\)/;
+	private static final WHITESPACE_PATTERN = ~/\s+/g;
 
 	private var xml:Xml;
 
@@ -181,13 +182,11 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 		if (FLAGS_PATTERN.match(text)) {
 			flags = FLAGS_PATTERN.matched(1);
 			text = text.substr(FLAGS_PATTERN.matched(0).length);
-			text = removeComments(text, flags);
-			#if neko
 			var index = flags.indexOf("x");
 			if (index != -1) {
 				flags = flags.substring(0, index) + flags.substring(index + 1);
+				text = removeExtendedFlag(text);
 			}
-			#end
 		}
 		if (StringTools.startsWith(text, "(?<")) {
 			var lookbehindEnd = findLookbehindEnd(text);
@@ -201,13 +200,11 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 		if (FLAGS_PATTERN.match(text)) {
 			flags = FLAGS_PATTERN.matched(1);
 			text = text.substr(FLAGS_PATTERN.matched(0).length);
-			text = removeComments(text, flags);
-			#if neko
 			var index = flags.indexOf("x");
 			if (index != -1) {
 				flags = flags.substring(0, index) + flags.substring(index + 1);
+				text = removeExtendedFlag(text);
 			}
-			#end
 		}
 		if (StringTools.startsWith(text, "(?<=")) {
 			var lookbehindEnd = findLookbehindEnd(text);
@@ -222,13 +219,11 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 		if (FLAGS_PATTERN.match(text)) {
 			flags = FLAGS_PATTERN.matched(1);
 			text = text.substr(FLAGS_PATTERN.matched(0).length);
-			text = removeComments(text, flags);
-			#if neko
 			var index = flags.indexOf("x");
 			if (index != -1) {
 				flags = flags.substring(0, index) + flags.substring(index + 1);
+				text = removeExtendedFlag(text);
 			}
-			#end
 		}
 		if (StringTools.startsWith(text, "(?<!")) {
 			var lookbehindEnd = findLookbehindEnd(text);
@@ -238,18 +233,18 @@ class TmLanguageXmlReader implements ITmLanguageReader {
 		return null;
 	}
 
-	private function removeComments(text:String, flags:String):String {
-		// not all targets support # comments
-		if (flags.indexOf("x") != -1) {
-			var lines = text.split("\n").map(line -> {
-				var commentIndex = line.lastIndexOf("#");
-				if (commentIndex != -1 && (commentIndex == 0 || line.charAt(commentIndex - 1) != "\\")) {
-					return line.substr(0, commentIndex);
-				}
-				return line;
-			});
-			text = lines.join("\n");
-		}
+	private function removeExtendedFlag(text:String):String {
+		var lines = text.split("\n").map(line -> {
+			// remove comments
+			var commentIndex = line.lastIndexOf("#");
+			if (commentIndex != -1 && (commentIndex == 0 || line.charAt(commentIndex - 1) != "\\")) {
+				line = line.substr(0, commentIndex);
+			}
+			// remove whitespace because it would become significant
+			line = WHITESPACE_PATTERN.replace(line, "");
+			return line;
+		});
+		text = lines.join("\n");
 		return text;
 	}
 
