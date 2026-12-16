@@ -4,9 +4,9 @@ The text editor UI component used by [Moonshine IDE](https://moonshine-ide.com/)
 
 ## Minimum Requirements
 
-- Haxe 4.1
+- Haxe 4.2.5
 - OpenFL 8.9.7
-- Feathers UI 1.0.0-rc.1
+- Feathers UI 1.0.0
 
 ## Installation
 
